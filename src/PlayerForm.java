@@ -12,10 +12,12 @@ public class PlayerForm extends JFrame {
         super("Add New Player");
 
         JButton addButton = new JButton("Add Player");
+        JButton viewPlayersButton = new JButton("View Players");
 
         createdField.setText("2026-01-29");
 
         addButton.addActionListener(e -> onAddPlayer());
+        viewPlayersButton.addActionListener(e -> new PlayerListForm());
 
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -49,6 +51,8 @@ public class PlayerForm extends JFrame {
         // Row 4 status
         gbc.gridy = 4;
         panel.add(statusLabel, gbc);
+        gbc.anchor = GridBagConstraints.EAST;
+        panel.add(viewPlayersButton, gbc);
 
         setContentPane(panel);
         pack();
