@@ -1,4 +1,7 @@
 import javax.swing.*;
+
+import DAO.PlayerDao;
+
 import java.awt.*;
 import java.sql.Date;
 
@@ -17,7 +20,10 @@ public class PlayerForm extends JFrame {
         createdField.setText("2026-01-29");
 
         addButton.addActionListener(e -> onAddPlayer());
-        viewPlayersButton.addActionListener(e -> new PlayerListForm());
+        viewPlayersButton.addActionListener(e -> {
+            setVisible(false);
+            new PlayerListForm(PlayerForm.this);
+        }); 
 
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();

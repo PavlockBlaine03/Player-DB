@@ -1,7 +1,9 @@
+package DAO;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import Database.DB;
 import models.Player;
 
 public class PlayerDao {
